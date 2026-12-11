@@ -1,22 +1,33 @@
-module.exports = {
+
+const config = {
   preset: "ts-jest",
   testEnvironment: "node",
+
   roots: ["<rootDir>/tests"],
-  testMatch: ["**/*.test.ts"],
-  clearMocks: true,
 
   collectCoverage: true,
 
   collectCoverageFrom: [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "!src/server.ts"
+  ],
+
+  coverageDirectory: "coverage",
+
+  coverageReporters: [
+    "text",
+    "html",
+    "lcov"
   ],
 
   coverageThreshold: {
     global: {
-      branches: 70,
+      statements: 80,
+      branches: 75,
       functions: 80,
-      lines: 80,
-      statements: 80
+      lines: 80
     }
   }
 };
+
+module.exports = config;
